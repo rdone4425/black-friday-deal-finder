@@ -20,13 +20,14 @@ export function matchesQuery(deal, query) {
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
 
-// criteria: { query, category, store, minOff } — "All" means no filter.
+// criteria: { query, category, store, minOff, onlyNewLows } — "All" means no filter.
 export function filterDeals(all, criteria) {
   return all.filter((deal) => {
     if (!matchesQuery(deal, criteria.query || "")) return false;
     if (criteria.category && criteria.category !== "All" && deal.category !== criteria.category) return false;
     if (criteria.store && criteria.store !== "All" && deal.store !== criteria.store) return false;
     if (criteria.minOff && discountOf(deal) < criteria.minOff) return false;
+    if (criteria.onlyNewLows && deal.verdict !== "new-low") return false;
     return true;
   });
 }
