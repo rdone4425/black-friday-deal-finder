@@ -11,10 +11,11 @@ const categoryRow = document.getElementById("category-chips");
 const storeSelect = document.getElementById("store-filter");
 const offSelect = document.getElementById("off-filter");
 const sortSelect = document.getElementById("sort");
+const newLowsToggle = document.getElementById("new-lows-only");
 const detail = document.getElementById("detail");
 const listView = document.getElementById("list-view");
 
-const state = { query: "", category: "All", store: "All", minOff: 0, sort: "discount" };
+const state = { query: "", category: "All", store: "All", minOff: 0, sort: "discount", onlyNewLows: false };
 
 function verdictChip(deal) {
   return `<span class="verdict verdict-${deal.verdict}">${VERDICT_LABELS[deal.verdict]}</span>`;
@@ -48,9 +49,10 @@ function renderGrid() {
     ? found.map(dealCard).join("")
     : `<p class="empty">No deals match that search. Try a different word, store or discount.</p>`;
   const total = deals.length;
-  countLine.textContent = found.length === total
-    ? `Showing all ${total} deals, checked ${CHECKED_DAY}.`
-    : `Showing ${found.length} of ${total} deals.`;
+  const newLows = deals.filter((d) => d.verdict === "new-low").length;
+  countLine.textContent = found.length === total && !state.onlyNewLows
+    ? `Showing all ${total} deals, checked ${CHECKED_DAY} — ${newLows} of them at new lows.`
+    : `Showing ${found.length} of ${total} deals${state.onlyNewLows ? ` (${newLows} new lows on the board)` : ""}.`;
 }
 
 function renderChips() {
@@ -123,6 +125,7 @@ categoryRow.addEventListener("click", (event) => {
 storeSelect.addEventListener("change", () => { state.store = storeSelect.value; renderGrid(); });
 offSelect.addEventListener("change", () => { state.minOff = Number(offSelect.value); renderGrid(); });
 sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; renderGrid(); });
+newLowsToggle.addEventListener("change", () => { state.onlyNewLows = newLowsToggle.checked; renderGrid(); });
 window.addEventListener("hashchange", route);
 
 buildStoreOptions();
