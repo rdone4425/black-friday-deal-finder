@@ -84,6 +84,18 @@ a { color: #7a4d00; }
 
 .selects label { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 
+.selects label.toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding-top: 22px;
+}
+
+.selects label.toggle input { width: 18px; height: 18px; accent-color: var(--gold); }
+
 .selects select {
   padding: 8px 10px;
   border: 1px solid var(--line);
