@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Find — Real Black Friday &amp; Cyber Monday Deals</title>
+<meta name="description" content="Twenty Black Friday deals checked on Friday 27 November 2026, each with its store, sale price, usual price and an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Friday <span class="gold">Find</span></h1>
+  <p>Real Black Friday &amp; Cyber Monday deals, checked by hand — not scraped, not guessed.</p>
+  <p class="dateline">Checked Friday 27 November 2026 · Prices in US dollars · Cyber Monday ends Monday 30 November</p>
+</header>
+
+<main class="wrap">
+  <section id="list-view">
+    <div class="controls">
+      <label for="search">Search deals</label>
+      <input type="search" id="search" placeholder="Try “AirPods”, “TV”, “Dyson”…" autocomplete="off">
+      <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+      <div class="selects">
+        <label>Store
+          <select id="store-filter"></select>
+        </label>
+        <label>Minimum discount
+          <select id="off-filter">
+            <option value="0" selected>Any discount</option>
+            <option value="25">25% off or more</option>
+            <option value="40">40% off or more</option>
+            <option value="50">50% off or more</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="discount" selected>Biggest discount</option>
+            <option value="verdict">Best verdict first</option>
+            <option value="saving">Most dollars saved</option>
+            <option value="price-low">Lowest price</option>
+            <option value="price-high">Highest price</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p id="result-count" aria-live="polite"></p>
+    <div class="grid" id="deal-grid"></div>
+
+    <section class="method">
+      <h2>How this board was checked</h2>
+      <p>Every deal on this page was read on Friday 27 November 2026 from the store named
+      on its card, or from a deals roundup that names that store, and cross-checked
+      against a second source where one is listed. Each card shows when its price was
+      checked and where it was read. The verdict on each deal — new low, strong price,
+      routine sale or modest cut — says what the price is really worth, with the reason
+      beside it. Prices move fast on Black Friday, so confirm the price on the store
+      page before you buy.</p>
+    </section>
+  </section>
+
+  <section id="detail" hidden></section>
+</main>
+
+<footer>Friday Find · A deal board for shoppers, built for Black Friday 2026.</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
